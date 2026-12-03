@@ -1,0 +1,29 @@
+# Optional local container stack. Native Python/Node commands are preferred for development.
+services:
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: sqlite:////app/data/anofind.db
+      ANOFIND_DATA_DIR: /app/storage
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      CORS_ORIGINS: http://localhost:3000
+      QUALITY_ALERT_THRESHOLD: ${QUALITY_ALERT_THRESHOLD:-70}
+      CRITICAL_QUALITY_THRESHOLD: ${CRITICAL_QUALITY_THRESHOLD:-50}
+    volumes:
+      - anofind_data:/app/data
+      - dataset_files:/app/storage
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+  frontend:
+    build:
+      context: ./frontend
+      args: {NEXT_PUBLIC_API_URL: http://localhost:8000/api}
+    ports: ["3000:3000"]
+    depends_on: [backend]
+volumes:
+  anofind_data:
+  dataset_files:

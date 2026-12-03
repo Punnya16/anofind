@@ -1,0 +1,9 @@
+flowchart TD
+    Run[Saved analysis run] --> Summary[Build structured summary<br/>score · validation · anomalies · recommendations]
+    Summary --> Key{GEMINI_API_KEY configured?}
+    Key -->|no| Local[Return observed facts locally<br/>hypotheses empty]
+    Key -->|yes| Request[Send summary JSON<br/>not source dataset rows]
+    Request --> Gemini[Gemini 2.0 Flash<br/>JSON response mode]
+    Gemini --> Validate[Validate required JSON fields]
+    Validate --> Diagnosis[Show explanation + next steps]
+    Local --> Diagnosis

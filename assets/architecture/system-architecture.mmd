@@ -1,0 +1,10 @@
+flowchart LR
+    Browser[Next.js App Router<br/>TypeScript UI · localhost:3000] -->|JSON + multipart| API[FastAPI routes<br/>localhost:8000]
+    API --> Services[Analysis services<br/>Pandas · NumPy · SciPy · scikit-learn]
+    API --> DB[(SQLite<br/>metadata + results)]
+    API --> Files[(Local files<br/>original + cleaned CSVs)]
+    Services --> DB
+    Services --> Files
+    API --> AI[Diagnosis provider]
+    AI -->|GEMINI_API_KEY set<br/>structured summary only| Gemini[Gemini 2.0 Flash]
+    AI -->|no key| Fallback[Local observed-facts fallback]

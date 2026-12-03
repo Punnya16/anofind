@@ -1,0 +1,18 @@
+flowchart TD
+    Dataset[Dataset file] --> Frame[Load with Pandas]
+    Frame --> Numeric[Select numeric features]
+    Numeric --> Statistical{Detector}
+    Statistical --> Z[Z-score]
+    Statistical --> MZ[Modified Z-score]
+    Statistical --> IQR[IQR fences]
+    Numeric --> Impute[Median imputation]
+    Impute --> Scale[RobustScaler]
+    Scale --> ML{ML detector}
+    ML --> IF[Isolation Forest<br/>150 trees · seeded]
+    ML --> LOF[Local Outlier Factor<br/>bounded neighbors]
+    Z --> Findings[Flagged observations<br/>row · score · severity · explanation]
+    MZ --> Findings
+    IQR --> Findings
+    IF --> Findings
+    LOF --> Findings
+    Findings --> Review[Persist run + findings<br/>human investigation decisions]

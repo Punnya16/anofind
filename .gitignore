@@ -1,0 +1,53 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.*
+
+# Python
+**/.venv/
+**/venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.coverage
+**/htmlcov/
+**/.testdeps/
+
+# Node / Next.js
+**/node_modules/
+**/.next/
+**/.turbo/
+**/out/
+**/coverage/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local database, uploads and generated application output
+backend/*.db
+backend/*.db-*
+backend/*.sqlite*
+backend/storage/
+data/private/
+data/uploads/
+tmp/
+temp/
+*.log
+*.tmp
+work/
+
+# Portfolio capture intermediates and capture metadata
+assets/demo/*.webm
+assets/demo/capture-report.json
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

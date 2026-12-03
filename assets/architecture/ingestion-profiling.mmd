@@ -1,0 +1,10 @@
+flowchart TD
+    Source[CSV · JSON · XLSX upload<br/>or synthetic sample] --> Guard[Extension + size validation<br/>25 MB default cap]
+    Guard --> Hash[SHA-256 content digest]
+    Hash --> Dedup{Digest already registered?}
+    Dedup -->|yes| Existing[Return existing dataset]
+    Dedup -->|no| Store[Write content-addressed file<br/>storage/datasets/]
+    Store --> Parse[Pandas DataFrame]
+    Parse --> Profile[Profile columns<br/>nulls · types · cardinality · stats]
+    Profile --> Persist[SQLite dataset + version metadata]
+    Persist --> Analyze[Analysis run<br/>quality · anomaly · recommendations]

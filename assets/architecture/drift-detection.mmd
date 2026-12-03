@@ -1,0 +1,15 @@
+flowchart TD
+    Ref[Reference dataset] --> Align[Compare shared columns]
+    Cur[Current dataset] --> Align
+    Align --> Schema[Report added / removed columns]
+    Align --> Type{Column kind}
+    Type -->|numeric| KS[Two-sample Kolmogorov–Smirnov]
+    KS --> NumericDecision[Flag when statistic ≥ threshold<br/>and p-value &lt; 0.05]
+    Type -->|categorical| JS[Jensen–Shannon divergence]
+    JS --> CategoryDecision[Flag when divergence ≥ threshold]
+    Align --> Missing[Compare missingness percentages]
+    Missing --> MissingDecision[Flag configured missingness shift]
+    NumericDecision --> Result[Return column results<br/>and schema changes]
+    CategoryDecision --> Result
+    MissingDecision --> Result
+    Result --> Persist[Persist drift comparison]
